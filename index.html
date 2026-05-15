@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spin the Wheel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <div class="calculator-card">
+            <!-- Title -->
+            <div class="calculator-header">
+                <h1>Spin the Wheel 🎡</h1>
+                <p>Add your own prizes and spin to win! Won prizes are automatically removed.</p>
+            </div>
+
+            <!-- Prize Management Section -->
+            <div class="wheel-management">
+                <div class="prize-input-section">
+                    <h3>Manage Prize Pool</h3>
+                    <form id="prize-form" onsubmit="addPrize(event)">
+                        <div class="prize-input-group">
+                            <input type="text" id="prize-input" placeholder="Enter prize name " required maxlength="30">
+                            <button type="submit" class="btn btn-primary">Add Prize</button>
+                            <button type="button" class="btn btn-primary" onclick="finalizePrizes()" id="finalize-prizes-button">Done Adding Prizes</button>
+                            <button type="button" class="btn btn-secondary" onclick="resetApp()">Reset</button>
+                        </div>
+                    </form>
+                    <form id="name-form" onsubmit="addName(event)" style="display: none;" aria-hidden="true">
+                        <div class="prize-input-group">
+                            <input type="text" id="name-input" placeholder="Enter winner name (e.g., John)" required maxlength="30" disabled>
+                            <button type="submit" class="btn btn-primary" id="name-add-button" disabled>Add Name</button>
+                        </div>
+                    </form>
+                    <p class="prize-info">Add all prizes first, then click Done Adding Prizes. Names will appear after that and are limited to the prize count.</p>
+                </div>
+
+                <div class="prizes-list">
+                    <h4>Current Prizes (<span id="prize-count">0</span>):</h4>
+                    <div class="prize-chips" id="prize-chips">
+                        <p style="color: var(--text-muted); text-align: center; padding: 1rem;">No prizes added yet. Add prizes to start spinning!</p>
+                    </div>
+                    <h4 style="margin-top: 1.25rem;">Current Names (<span id="name-count">0</span>):</h4>
+                    <div class="prize-chips" id="name-chips">
+                        <p style="color: var(--text-muted); text-align: center; padding: 1rem;">No names added yet. Add names to select a winner.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wheel Container -->
+            <div class="wheel-container">
+                <div class="wheel-wrapper">
+                    <div class="wheel-pointer">▼</div>
+                    <canvas id="wheel-canvas" width="400" height="400"></canvas>
+                    <button onclick="spinWheel()" class="btn btn-primary spin-button" id="spin-button">
+                        SPIN THE WHEEL
+                    </button>
+                </div>
+
+                <div class="wheel-result" id="wheel-result" style="display: none;">
+                    <h3>🎉 Spin Result</h3>
+                    <div class="result-prize" id="result-prize"></div>
+                    <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">
+                        After prize spin, spin again to pick the winner name.
+                    </p>
+                </div>
+
+                <div class="wheel-history">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                        <h4 style="margin: 0;">Recent Wins:</h4>
+                        <button onclick="clearSpinHistory()" class="btn btn-secondary" style="padding: 0.35rem 0.75rem; font-size: 0.85rem;">Clear All</button>
+                    </div>
+                    <div id="spin-history" class="spin-history-list">
+                        <p style="color: var(--text-muted); text-align: center;">No spins yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="notification-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
